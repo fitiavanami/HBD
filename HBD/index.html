@@ -1,13 +1,83 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>hbd</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
-  </body>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Joyeux anniversaire — Mendrika Rasolofomanana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;500&family=Caveat:wght@500&family=Outfit:wght@300;400;500&display=swap" />
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div class="loading-screen" id="loading" role="status" aria-live="polite">
+    <div class="loading-content">
+      <img class="loading-stitch" src="/stitch-icon.png" alt="" />
+      <p class="loading-title">Un peu de magie...</p>
+      <p class="loading-message" id="loadingMessage">Préparation de votre album d’anniversaire</p>
+      <div class="loading-bar" aria-hidden="true"><span></span></div>
+    </div>
+  </div>
+  <main class="frame" inert>
+    <div class="ghost" id="ghost" aria-hidden="true"></div>
+    <div id="scene"></div>
+    <header class="top">
+      <span class="logo">Mendrika Rasolofomanana</span>
+      <span class="pill" id="tag"></span>
+    </header>
+    <section class="hero">
+      <h1>Joyeux anniversaire<br /><span class="amp">Mendrika Rasolofomanana</span></h1>
+      <p>Un album de souvenirs et de vœux, ouvert rien que pour toi.</p>
+      <small class="album-hint">Double-cliquez sur le livre pour ouvrir l’album.</small>
+      <div class="cta">
+        <button id="next" class="primary">Tourner la page <i aria-hidden="true">→</i></button>
+        <button id="prev" class="light">Retour</button>
+      </div>
+    </section>
+    <div class="interaction-guides" aria-hidden="true">
+      <svg class="interaction-arrows" id="interactionArrows">
+        <defs>
+          <marker id="guideArrowHead" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+            <path d="M1 1 L9 5 L1 9" />
+          </marker>
+        </defs>
+        <path id="bookArrow" class="guide-arrow" marker-end="url(#guideArrowHead)" />
+        <path id="giftArrow" class="guide-arrow" marker-end="url(#guideArrowHead)" />
+      </svg>
+      <span class="guide-label" id="giftHint">Cliquez sur un cadeau 3D<br />pour découvrir une vidéo.</span>
+    </div>
+    <aside class="cards">
+      <div class="glass"><small>Souvenirs</small><strong id="cPhotos"></strong></div>
+      <div class="glass white"><small id="cPage"></small><b id="cTitle"></b><span id="cWish"></span></div>
+      <div class="glass age" id="cAge"><strong></strong><small>ans de bonheur</small></div>
+    </aside>
+  </main>
+  <dialog class="album-dialog" id="albumDialog" aria-label="Album de souvenirs">
+    <div class="album-reader">
+      <header class="album-reader-header">
+        <div>
+          <p>Souvenirs et vœux</p>
+          <h2 id="albumTitle"></h2>
+        </div>
+        <button class="album-close" id="albumClose" type="button" aria-label="Fermer l’album">×</button>
+      </header>
+      <div class="album-spread">
+        <figure class="album-photo-page">
+          <img id="albumPhoto" alt="" />
+          <figcaption id="albumCaption">Mendrika · 30 ans</figcaption>
+        </figure>
+        <section class="album-wish-page" aria-live="polite">
+          <span class="album-heart" aria-hidden="true">♥</span>
+          <p>Un vœu pour toi</p>
+          <blockquote id="albumWish"></blockquote>
+        </section>
+      </div>
+      <nav class="album-reader-nav" aria-label="Navigation de l’album">
+        <button id="albumPrev" class="album-nav-button" type="button" aria-label="Souvenir précédent">←</button>
+        <span id="albumPageCount" aria-live="polite"></span>
+        <button id="albumNext" class="album-nav-button" type="button" aria-label="Souvenir suivant">→</button>
+      </nav>
+    </div>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
