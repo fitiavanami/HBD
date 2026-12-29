@@ -246,16 +246,47 @@ function init() {
   });
 
   const giftVideos = [
-    { url: "https://www.youtube.com/results?search_query=voeux+anniversaire+romantique+francais", color: 0xec7894, ribbon: 0xffe8a3, size: 0.5, position: [-2.55, 1.1, 0.95], mobilePosition: [1.15, 2.4, 0.95] },
-    { url: "https://www.youtube.com/results?search_query=message+anniversaire+famille+francais", color: 0x7d8ee8, ribbon: 0xffd66b, size: 0.43, position: [-3.15, 1.45, 0.7], mobilePosition: [1.35, 1.85, 0.7] },
-    { url: "https://www.youtube.com/results?search_query=joyeux+anniversaire+video+message+francais", color: 0x61bca9, ribbon: 0xffe8a3, size: 0.46, position: [-3.55, 0.9, 0.9], mobilePosition: [1.15, 1.25, 0.9] },
+    {
+      url: "./videos/video1.mp4",
+      color: 0xec7894,
+      ribbon: 0xffe8a3,
+      size: 0.5,
+      position: [-2.55, 1.1, 0.95],
+      mobilePosition: [1.15, 2.4, 0.95],
+    },
+    {
+      url: "./videos/video2.mp4",
+      color: 0x7d8ee8,
+      ribbon: 0xffd66b,
+      size: 0.43,
+      position: [-3.15, 1.45, 0.7],
+      mobilePosition: [1.35, 1.85, 0.7],
+    },
+    {
+      url: "./videos/video.mp4",
+      color: 0x61bca9,
+      ribbon: 0xffe8a3,
+      size: 0.46,
+      position: [-3.55, 0.9, 0.9],
+      mobilePosition: [1.15, 1.25, 0.9],
+    },
   ];
   const gifts = giftVideos.map((gift, i) => {
     const box = new THREE.Group();
     const size = gift.size;
-    const boxMaterial = new THREE.MeshStandardMaterial({ color: gift.color, roughness: 0.55 });
-    const ribbonMaterial = new THREE.MeshStandardMaterial({ color: gift.ribbon, roughness: 0.4, metalness: 0.08 });
-    const body = new THREE.Mesh(new THREE.BoxGeometry(size, size, size), boxMaterial);
+    const boxMaterial = new THREE.MeshStandardMaterial({
+      color: gift.color,
+      roughness: 0.55,
+    });
+    const ribbonMaterial = new THREE.MeshStandardMaterial({
+      color: gift.ribbon,
+      roughness: 0.4,
+      metalness: 0.08,
+    });
+    const body = new THREE.Mesh(
+      new THREE.BoxGeometry(size, size, size),
+      boxMaterial,
+    );
     body.position.y = size / 2;
     box.add(body);
     const lid = new THREE.Mesh(
@@ -356,8 +387,7 @@ function init() {
     $("prev").disabled = idx === 0;
     $("next").disabled = idx === m;
     $("cPage").textContent = `Page ${idx + 1} sur ${m + 1}`;
-    $("cTitle").textContent =
-      idx < m ? CONFIG.pages[idx].label : CONFIG.name;
+    $("cTitle").textContent = idx < m ? CONFIG.pages[idx].label : CONFIG.name;
     $("cWish").textContent =
       idx < m ? CONFIG.pages[idx].wish : "Personne n’est oublié.";
   };
@@ -417,8 +447,8 @@ function init() {
       : object.getWorldPosition(new THREE.Vector3());
     const point = position.project(camera);
     return {
-      x: (point.x + 1) * bounds.width / 2,
-      y: (1 - point.y) * bounds.height / 2,
+      x: ((point.x + 1) * bounds.width) / 2,
+      y: ((1 - point.y) * bounds.height) / 2,
     };
   };
   const drawGuideArrow = (path, label, object, bounds, offset) => {
@@ -435,9 +465,18 @@ function init() {
   };
   const updateInteractionArrows = () => {
     const bounds = container.getBoundingClientRect();
-    interactionArrows.setAttribute("viewBox", `0 0 ${bounds.width} ${bounds.height}`);
+    interactionArrows.setAttribute(
+      "viewBox",
+      `0 0 ${bounds.width} ${bounds.height}`,
+    );
     drawGuideArrow(bookArrow, bookHint, book, bounds);
-    drawGuideArrow(giftArrow, giftHint, gifts[1], bounds, gifts[1].userData.guideOffset);
+    drawGuideArrow(
+      giftArrow,
+      giftHint,
+      gifts[1],
+      bounds,
+      gifts[1].userData.guideOffset,
+    );
   };
   renderer.domElement.addEventListener("pointerdown", (e) => {
     down = [e.clientX, e.clientY];
@@ -449,11 +488,16 @@ function init() {
     }
     down = null;
     setPointerRay(e);
-    const clickedGift = gifts.find((gift) => ray.intersectObject(gift, true).length > 0);
+    const clickedGift = gifts.find(
+      (gift) => ray.intersectObject(gift, true).length > 0,
+    );
     if (clickedGift) {
       const videoWindow = window.open(clickedGift.userData.videoUrl, "_blank");
       if (videoWindow) videoWindow.opener = null;
-      else console.error("Impossible d’ouvrir la vidéo. Autorisez les fenêtres pop-up pour ce site.");
+      else
+        console.error(
+          "Impossible d’ouvrir la vidéo. Autorisez les fenêtres pop-up pour ce site.",
+        );
       return;
     }
     if (ray.intersectObject(book, true).length === 0) return;
@@ -478,7 +522,8 @@ function init() {
     camera.position.z = a < 0.8 ? 15 : a < 1.2 ? 12 : 10;
     camera.updateProjectionMatrix();
     gifts.forEach((gift) => {
-      const position = a < 0.8 ? gift.userData.mobilePosition : gift.userData.desktopPosition;
+      const position =
+        a < 0.8 ? gift.userData.mobilePosition : gift.userData.desktopPosition;
       gift.position.set(...position);
       gift.userData.baseY = position[1];
     });
@@ -497,7 +542,8 @@ function init() {
     alien.userData.update(reduceMotion ? 0 : t);
     if (!reduceMotion) {
       for (const gift of gifts) {
-        gift.position.y = gift.userData.baseY + Math.sin(t * 1.3 + gift.userData.phase) * 0.035;
+        gift.position.y =
+          gift.userData.baseY + Math.sin(t * 1.3 + gift.userData.phase) * 0.035;
       }
     }
     for (const L of leaves) {
