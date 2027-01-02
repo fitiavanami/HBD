@@ -247,7 +247,7 @@ function init() {
 
   const giftVideos = [
     {
-      url: "./videos/video1.mp4",
+      url: "/videos/video1.mp4",
       color: 0xec7894,
       ribbon: 0xffe8a3,
       size: 0.5,
@@ -255,7 +255,7 @@ function init() {
       mobilePosition: [1.15, 2.4, 0.95],
     },
     {
-      url: "./videos/video2.mp4",
+      url: "/videos/video2.mp4",
       color: 0x7d8ee8,
       ribbon: 0xffd66b,
       size: 0.43,
@@ -263,12 +263,20 @@ function init() {
       mobilePosition: [1.35, 1.85, 0.7],
     },
     {
-      url: "./videos/video.mp4",
+      url: "/videos/video3.mp4", // Vérifie si le fichier s'appelle vraiment video.mp4 ou video3.mp4
       color: 0x61bca9,
       ribbon: 0xffe8a3,
       size: 0.46,
       position: [-3.55, 0.9, 0.9],
       mobilePosition: [1.15, 1.25, 0.9],
+    },
+    {
+      url: "/videos/video.mp4", // À adapter selon ton vrai nom de fichier
+      color: 0x61bca9,
+      ribbon: 0xffe8a3,
+      size: 0.46,
+      position: [-4.1, 0.5, 0.5],
+      mobilePosition: [0.85, 0.85, 0.9],
     },
   ];
   const gifts = giftVideos.map((gift, i) => {
